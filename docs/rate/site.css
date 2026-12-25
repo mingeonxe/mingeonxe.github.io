@@ -360,3 +360,7 @@ body:has(dialog[open]){overflow:hidden}
 #results .compact #rooms th[scope=row]{width:29%}
 #results .compact #rooms td{max-width:120px}
 }
+.who{display:flex;align-items:center;gap:.32em;font-size:1.12rem;font-weight:900;letter-spacing:-.025em;white-space:nowrap}
+.who .brand{font-size:inherit}
+@media(max-width:420px){.who{font-size:1rem}.who .brand{gap:7px}}
+@media(max-width:360px){.who{font-size:.82rem}.who .brand{gap:5px}.who img{width:24px;height:24px}#menu{white-space:nowrap}}
