@@ -44,9 +44,8 @@ ul{padding-left:1.3rem}
 details{border-top:1px solid var(--line);margin-top:1rem}
 summary{font-size:1.08rem;font-weight:700;cursor:pointer;padding:1rem 0 .25rem;color:var(--ink)}
 summary:hover{color:var(--blue)}
-.gains,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.65rem;margin:2rem 0}
-.gains div,.steps article{border-top:2px solid #88b6d1;padding:1.1rem 0;color:var(--text)}
-.gains strong{display:block;font-size:2.4rem;letter-spacing:-.04em;color:var(--blue);line-height:1.4}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.65rem;margin:2rem 0}
+.steps article{border-top:2px solid #88b6d1;padding:1.1rem 0;color:var(--text)}
 .steps h3{margin:0;color:var(--ink)}
 .formula,.age{display:flex;align-items:center;gap:.4em;font-family:var(--mono);height:50px;margin:.9rem 0;font-size:1.05rem}
 .formula b{color:var(--blue)}
@@ -58,7 +57,7 @@ caption{text-align:left;color:var(--muted);padding:.7rem 0}
 td,th{border-bottom:1px solid var(--line);padding:12px 9px}
 th:first-child{text-align:left}
 thead,tbody tr:hover{background:var(--faint)}
-#main-table tr:nth-child(7),#cost tbody tr:last-child,#matched td:last-child,#ablations tbody tr:first-child{background:#e5f4ff;color:#005982;font-weight:700}
+#main-table tbody tr:nth-child(7) th,#matched td:last-child,#ablations tbody tr:first-child th{background:#e5f4ff;color:#005982;font-weight:700}
 #ablations{font-size:.8rem}
 #ablations td{white-space:nowrap}
 .text{background:none;border:0;padding:0;min-height:0;color:var(--blue);text-decoration:underline;font-size:inherit}
@@ -73,22 +72,13 @@ pre{font: .84rem/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;mar
 .project h3{color:var(--blue);font-size:3rem;margin:.65rem 0}
 .project p{font-size:1.25rem;font-weight:700;line-height:1.35;margin-bottom:2rem}
 .cover{background:var(--faint);min-height:250px}
-@media(max-width:1100px){
-#results table:not(#matched) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#results table:not(#matched) tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-#results table:not(#matched) tr,#results table:not(#matched) th{display:block}
-#results table:not(#matched) tr{border:1px solid var(--line);border-radius:8px}
-#results table:not(#matched) td{display:flex;justify-content:space-between;gap:6px;padding:6px 10px}
-#results table:not(#matched) td:last-child{border:none}
-#results table:not(#matched) td:before{content:attr(data-label);font-weight:400;color:var(--muted);text-align:left}
-}
 @media(max-width:800px){
 .bar{height:54px}
 #menu{display:flex;border:0}
 nav{display:none}
 nav.open{display:grid;position:absolute;top:100%;right:0;background:white;box-shadow:0 10px 26px #14263b21;gap:0;width:100%;text-align:center;padding:.5rem}
 nav a{padding:10px}
-.steps,.gains{grid-template-columns:1fr;gap:.5rem}
+.steps{grid-template-columns:1fr;gap:.5rem}
 .formula,.age{max-width:320px}
 .project{grid-template-columns:1fr}
 }
@@ -104,7 +94,6 @@ h1{font-size:clamp(1.6rem,6.6vw,2rem)}
 .links button{display:grid;gap:2px;padding:4px;font-size:.77rem}
 .primary{font-size:.8rem;padding:.6em}
 section{padding:2.75rem 0}
-#results table:not(#matched) tbody{grid-template-columns:1fr}
 #matched{font-size:.79rem}#matched td,#matched th{padding:7px 4px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -214,7 +203,6 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:650px){
 .home main{padding:6vh 0}.home h1{margin:1rem 0 2rem}
-#results table:not(#matched) td{padding:5px 10px}
 }
 @media(min-width:801px) and (max-width:970px){.formula{font-size:.92rem;letter-spacing:-.04em}}
 .unit{white-space:nowrap}
@@ -324,3 +312,51 @@ body:has(dialog[open]){overflow:hidden}
 #authorOnly .keep{display:flex;align-items:center;gap:.4rem;color:var(--muted);font-size:.9rem}
 #authorSay:empty{display:none}
 #authorBody>p{color:var(--text);font-size:1rem}
+
+/* Keep model rows and align the active measures across all methods. */
+.overview{display:grid;grid-template-columns:1.22fr 1fr;gap:2.3rem;align-items:center;margin:1.5rem auto 1rem}
+#overview{margin:0;font-size:1rem}
+#overview caption{color:var(--ink);font-weight:700;font-size:1.12rem}
+#overview strong{color:#005982;font-size:1.12em}
+.positioned{border-left:3px solid #76acca;background:var(--faint);padding:1.1rem 1.3rem}
+.positioned h3{font-size:1.12rem;margin:0 0 .4rem}
+.positioned p{color:var(--text);font-size:.95rem}
+.resultLinks,.measures{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1.25rem}
+.resultLinks a{padding:.5rem 0;font-size:.93rem;font-weight:700}
+#results .tableArea{margin:1rem auto;overflow-x:auto}
+#results .tableArea table{margin:0}
+.protocol th{text-align:center;color:#394f62;background:#e9f0f5;border-inline:2px solid white;padding:.5rem .35rem}
+.protocol th:empty{background:white}
+#cost{max-width:780px;margin:1rem 0;font-size:.95rem}
+#cost strong{font-weight:900;color:#005982}
+.measures{gap:3px;max-width:38rem;background:var(--faint);padding:4px;border-radius:9px}
+.measures button{flex:1 0 auto;padding:.45rem .65rem;background:transparent;border:1px solid transparent;border-radius:6px;min-height:40px;font-size:.9rem}
+.measures button:hover{background:#e1edf5}
+.measures button:focus-visible{outline-offset:0;position:relative;z-index:1}
+.measures button[aria-pressed=true]{background:var(--blue);color:#fff}
+.measureHint{color:var(--text);font-size:.91rem;line-height:1.4;margin:.75rem 0 .25rem}
+#results .compact table{font-size:.94rem}
+#results .compact caption{padding:.2rem 0 .7rem}
+#results .compact th,#results .compact td{padding:.64rem .55rem}
+#results .compact td{white-space:normal}
+#results .compact th[scope=row]{width:47%}
+#results .compact thead th{vertical-align:bottom}
+#results .compact td{font-variant-numeric:tabular-nums}
+@media(max-width:930px){
+.overview{grid-template-columns:1fr;gap:1rem}
+.positioned{padding:.85rem 1rem}
+}
+@media(max-width:650px){
+#results .compact table,#cost,#overview{font-size:.86rem}
+#overview strong{font-size:1.02em}
+#results .compact th,#results .compact td,#overview td,#overview th,#cost td,#cost th{padding:.61rem .32rem}
+.measures{gap:2px;padding:3px}
+.measures button{padding:.4rem .24rem;font-size:.83rem}
+.resultLinks{gap:.2rem 1rem}
+.measureHint{font-size:.86rem}
+#results .compact #ablations th[scope=row]{width:43%}
+#results .compact #ablations td{white-space:nowrap}
+#results .compact #robust th[scope=row]{width:36%}
+#results .compact #rooms th[scope=row]{width:29%}
+#results .compact #rooms td{max-width:120px}
+}

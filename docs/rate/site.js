@@ -127,3 +127,80 @@ $('#jumpTo').onclick=()=>{jump.seek(15);$('#jump').scrollIntoView({block:'center
 document.addEventListener('focusin',ev=>{
   if(!ev.target.closest('header')&&menu.getAttribute('aria-expanded')==='true')expandMenu(false)
 })
+
+// Preserve the manuscript's full table. On narrow screens show one group of
+// columns at a time so that the same measure lines up for all models.
+const measureGroups={
+  'main-table':[
+    ['Arms',[3,4],'Fair placement · precision and recall at 5 cm'],
+    ['Legs',[5,6],'Fair placement · precision and recall at 5 cm'],
+    ['Shape',[7,8],'Fair placement · our LiDAR reference'],
+    ['Position',[9],'Predicted position · horizontal centroid error'],
+    ['CD / EMD',[1,2],'mmWaveFlow protocol · 10⁻² m²']
+  ],
+  ablations:[
+    ['Precision',[2,3],'Arm precision · fair placement'],
+    ['Recall',[5,6],'Arm recall · fair placement'],
+    ['Out10',[8,9],'Predicted position · points outside the body'],
+    ['P range',[1,4],'Precision · range across training seeds'],
+    ['R range',[1,7],'Recall · range across training seeds']
+  ],
+  rooms:[
+    ['F-scores',[4,5],'Matching tolerance in cm'],
+    ['CD-L1',[1],'Mean and range across training seeds'],
+    ['Distances',[2,3],'Accuracy and completeness']
+  ],
+  robust:[
+    ['Positioned',[1,2],'At the predicted position'],
+    ['Out10',[3],'Predicted position · points outside the body'],
+    ['Fair',[4,5],'Arm precision and recall · fair placement']
+  ]
+}
+for(const [id,groups] of Object.entries(measureGroups)){
+  const table=$('#'+id), area=table.parentElement
+  const media=matchMedia(['robust','rooms'].includes(id)?'(max-width:750px)':'(max-width:1100px)')
+  const control=document.createElement('div')
+  control.className='measures'
+  control.setAttribute('role','group')
+  control.setAttribute('aria-label',table.caption.textContent+' · choose measures')
+  const hint=document.createElement('div')
+  hint.className='measureHint'
+  hint.setAttribute('role','status')
+  let chosen=0
+  const buttons=groups.map(([name],index)=>{
+    const button=document.createElement('button')
+    button.textContent=name
+    button.setAttribute('aria-controls',id)
+    button.onclick=()=>{chosen=index;update()}
+    control.append(button)
+    return button
+  })
+  area.prepend(control,hint)
+  function update(){
+    const compact=media.matches
+    control.hidden=hint.hidden=!compact
+    area.classList.toggle('compact',compact)
+    const [,columns,desc]=groups[chosen]
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===chosen)))
+    hint.textContent=desc
+    for(const row of table.rows){
+      if(row.classList.contains('protocol')){row.hidden=compact;continue}
+      for(const cell of row.cells)cell.hidden=compact&&cell.cellIndex!==0&&!columns.includes(cell.cellIndex)
+    }
+  }
+  media.addEventListener('change',update)
+  update()
+}
+
+function openResult(hash){
+  const entry=document.getElementById(hash.slice(1))
+  if(!entry?.matches('#results > details'))return
+  entry.open=true
+  $('summary',entry).focus({preventScroll:true})
+  entry.scrollIntoView()
+}
+for(const link of document.querySelectorAll('.resultLinks a')){
+  link.onclick=()=>openResult(link.hash)
+}
+window.addEventListener('hashchange',()=>openResult(location.hash))
+if(location.hash)openResult(location.hash)
