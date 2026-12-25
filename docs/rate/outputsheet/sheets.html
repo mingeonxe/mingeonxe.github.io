@@ -1,0 +1,376 @@
+<p class="sheetTitle">Table 1. Columns of sheets 1–10 (left to right)</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Column</th><th scope="col">Content</th><th scope="col">Radar files read</th><th scope="col">Instant drawn</th></tr></thead>
+      <tbody>
+        <tr><td class="k">1. Depth image</td><td>Depth-camera image of that instant. Brighter is closer. MM-Fi does not release color photos.</td><td class="n">—</td><td class="n">file t</td></tr>
+        <tr><td class="k">2. Radar input</td><td>Radar points of file t. In some cells the axes are widened so that every point is visible.</td><td class="n">—</td><td class="n">file t</td></tr>
+        <tr><td class="k">3. LiDAR reference</td><td>The 256 LiDAR points of file t.</td><td class="n">—</td><td class="n">file t</td></tr>
+        <tr><td class="k">4. mmWaveFlow (reproduced)</td><td>Model reproduced with the released code. It has no position output, so it is drawn centered on the reference.</td><td class="n">up to t+2 (needs 2 later files)</td><td class="n">about 0.3 s earlier</td></tr>
+        <tr><td class="k">5. RaTE</td><td>The proposed model. It reads all points of its 14 input frames directly, without a tracker and without first separating the person. It also reads how many frames ago each point was captured (its age).</td><td class="n">up to t</td><td class="n">about 0.3 s earlier</td></tr>
+        <tr><td class="k">6. RaTE+Track</td><td>A tracking variant. A tracker (height and azimuth gates, point segmenter, tracker, track crop) isolates the person first. A model with the same network as RaTE, retrained on those cropped points, then draws the body. The tracker passes on the age of each point.</td><td class="n">up to t</td><td class="n">about 0.3 s earlier</td></tr>
+      </tbody>
+    </table></div>
+    <p class="sheetNote">One file holds one radar frame of 0.1 s. File t is the frame named in the sheet. Dark red pixels in a depth image have no measurement. “About 0.3 s earlier” is measured from the newest radar points. The LiDAR reference is paired the same way, so the scores compare the same instant.</p>
+    <p class="sheetNote">In examples 2, 11, 12, 13, 14, 24, 26, 27, 32 and 40 the frame had no unique track. The explorer above leaves RaTE+Track blank there, while these sheets draw the track selected for the original sheet.</p>
+<p class="sheetTitle">Table 2. Means over the 40 examples (arms, points outside the body, CD and EMD: centered; centroid error: with position) and each model's latency, parameters and memory</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Metric</th><th scope="col">Better</th><th scope="col">mmWaveFlow (reproduced)</th><th scope="col">RaTE</th><th scope="col">RaTE+Track</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Arms: precision / recall (5 cm)</td><td class="n">higher is better</td><td class="n">0.54 / 0.43</td><td class="n">0.72 / 0.65</td><td class="n">0.73 / 0.66</td></tr>
+        <tr><td class="k">Output points more than 10 cm outside the body</td><td class="n">lower is better</td><td class="n">4.7 %</td><td class="n">4.2 %</td><td class="n">4.3 %</td></tr>
+        <tr><td class="k">Top-view centroid error</td><td class="n">lower is better</td><td class="n">—</td><td class="n">3.3 cm</td><td class="n">3.5 cm</td></tr>
+        <tr><td class="k">CD</td><td class="n">lower is better</td><td class="n">47.0 mm</td><td class="n">33.9 mm</td><td class="n">33.5 mm</td></tr>
+        <tr><td class="k">EMD</td><td class="n">lower is better</td><td class="n">89.4 mm</td><td class="n">56.0 mm</td><td class="n">56.2 mm</td></tr>
+        <tr><td class="k">Latency<br>(time to compute one output, one CPU core)</td><td class="n">lower is better</td><td class="n">121 ms</td><td class="n">120 ms</td><td class="n">131 ms (one tick)<br>262 ms (two ticks)</td></tr>
+        <tr><td class="k">Parameter size<br>(number of parameters)</td><td class="n">lower is lighter</td><td class="n">181.35 M</td><td class="n">21.29 M</td><td class="n">21.29 M + segmenter 0.81 M</td></tr>
+        <tr><td class="k">System Memory (Byte)<br>(Float32: 4 bytes per parameter)</td><td class="n">lower is lighter</td><td class="n">725,386,264 B<br>(about 725.4 MB)</td><td class="n">85,165,104 B<br>(about 85.2 MB)</td><td class="n">88,414,772 B<br>(about 88.4 MB)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="sheetNote">The first five rows average the 40 selected examples. The last three rows describe the models. Memory counts the stored weights only. Latency is an earlier measurement on one core of a Xeon Gold 6434 and is not comparable with the <a href="#compute">Cost table</a>, which reports the manuscript’s measurement on another computer. There, mmWaveFlow is faster on one CPU thread (88.5 against 152.8 ms). RaTE+Track runs once per tick of 0.05 s, so one MM-Fi file takes two ticks.</p>
+<p class="sheetTitle">Table 3. Columns of sheets 11–14 (action sheets) (left to right)</p>
+    <p class="sheetNote">Both models are compared with the body in file t (the LiDAR reference). The six body cells of a row share the same axis range. mmWaveFlow has no position output, so in the side view too its front–back position is aligned to the reference; what to look at is the shape. The top-view centroid error is written below RaTE's side cell.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Column</th><th scope="col">Content</th><th scope="col">View</th></tr></thead>
+      <tbody>
+        <tr><td class="k">1. Depth image</td><td>Depth-camera image of that instant. Brighter is closer.</td><td class="n">—</td></tr>
+        <tr><td class="k">2. Radar input</td><td>Radar points of file t. In some cells the axes are widened so that every point is visible.</td><td class="n">front</td></tr>
+        <tr><td class="k">3. LiDAR reference, front</td><td>The 256 LiDAR points of file t.</td><td class="n">front: left–right × height</td></tr>
+        <tr><td class="k">4. LiDAR reference, side</td><td>The same points seen from the side.</td><td class="n">side: front–back × height, sensor on the left</td></tr>
+        <tr><td class="k">5. mmWaveFlow (reproduced), front</td><td>The 512 points of the model reproduced with the released code. It has no position output, so it is drawn centered on the reference. It reads up to 2 later files.</td><td class="n">front</td></tr>
+        <tr><td class="k">6. mmWaveFlow (reproduced), side</td><td>The same points seen from the side.</td><td class="n">side</td></tr>
+        <tr><td class="k">7. RaTE, front</td><td>The 1,024 points of RaTE, drawn at the position the model outputs. It reads up to file t.</td><td class="n">front</td></tr>
+        <tr><td class="k">8. RaTE, side</td><td>The same points seen from the side.</td><td class="n">side</td></tr>
+      </tbody>
+    </table></div>
+<p class="sheetNote legend">In the example tables, <b class="lowKey">orange</b> marks arm recall more than 0.2 below the median of the three models. <b class="x">✕</b> marks an mmWaveFlow cell that we flagged by eye. No other model was flagged. The marks are a visual note and do not enter any score.</p>
+<div class="sheetnav" role="navigation" aria-label="Go to sheet"><span>GIF</span><a href="#sheet-18">18</a><a href="#sheet-17">17</a><a href="#sheet-16">16</a><a href="#sheet-15">15</a><span>Action sheets</span><a href="#sheet-11">11</a><a href="#sheet-12">12</a><a href="#sheet-13">13</a><a href="#sheet-14">14</a><span>Sheets</span><a href="#sheet-1">1</a><a href="#sheet-2">2</a><a href="#sheet-3">3</a><a href="#sheet-4">4</a><a href="#sheet-5">5</a><a href="#sheet-6">6</a><a href="#sheet-7">7</a><a href="#sheet-8">8</a><a href="#sheet-9">9</a><a href="#sheet-10">10</a></div>
+<div class="sheet" role="group" aria-labelledby="sheet-18-name" id="sheet-18">
+    <div class="sheet-head">
+      <h3 id="sheet-18-name">Sheet 18 <small>Examples 69–70 · GIF, 6 s · 0.8× speed · S32, picking up an object and bowing, parts not shown on sheet 15 · rows 3 and 4 empty</small></h3>
+      <div class="tools"><button type="button" class="ctl" id="pause-18" aria-pressed="false" hidden>Pause all rows</button>
+      <button type="button" class="zoom" id="zoom-18" aria-controls="scroll-18" aria-pressed="false">Enlarge</button></div>
+    </div>
+    <div class="sheet-scroll" id="scroll-18" tabindex="0"><div class="gifplay" data-all="pause-18" data-note="gifnote-18" data-rows="193,473;473,1320">
+      <img src="outputsheet/sheet-18.gif" width="1800" height="1320" alt="Sheet 18: GIF of examples 69–70 (S32_A19, S32_A27), files not shown on sheet 15 (60 files), LiDAR reference, mmWaveFlow (reproduced) and RaTE from the front and the side (no skeleton lines). Rows 3 and 4 are empty" loading="lazy" decoding="async">
+      <button type="button" class="gp" data-name="row 69" aria-pressed="false" aria-label="Pause row 69" style="left: 29.76%; top: 15.61%" hidden>Pause</button><button type="button" class="gp" data-name="row 70" aria-pressed="false" aria-label="Pause row 70" style="left: 24.32%; top: 36.82%" hidden>Pause</button>
+    </div></div>
+    <p class="sheetNote" id="gifnote-18" hidden>The button next to a row's name pauses only that row (the six cells of one recording). The file number and time next to the name stop too, so you can tell the paused instant. When played again, the row returns to the frame the other rows are at (the same time within the window). To pause all rows at once, use 'Pause all rows'.</p>
+    <p class="sheetTitle">Sheet 18, numbers per row (pooled over the 60 files of the window, centered. Arms and legs: precision / recall at 5 cm, higher is better. Points more than 10 cm outside the body and centroid error: means, lower is better)</p>
+    <p class="sheetNote">Both models have an output in every file, so they are compared on the same 60 files. These are two selected windows, not a sample for ranking the models.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Row</th><th scope="col">Recording · window</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced): arms</th><th scope="col">mmWaveFlow (reproduced): legs</th><th scope="col">mmWaveFlow (reproduced): points outside body</th><th scope="col">RaTE: arms</th><th scope="col">RaTE: legs</th><th scope="col">RaTE: points outside body</th><th scope="col">RaTE: top-view centroid error</th></tr></thead>
+      <tbody>
+        <tr><td class="n">69</td><td class="n">S32_A19 · files 85–144</td><td>Picking up an object</td><td class="n">0.57 / 0.48</td><td class="n">0.60 / 0.56</td><td class="n">4.0 %</td><td class="n">0.70 / 0.67</td><td class="n">0.76 / 0.77</td><td class="n">5.6 %</td><td class="n">3.1 cm</td></tr>
+        <tr><td class="n">70</td><td class="n">S32_A27 · files 81–140</td><td>Bowing</td><td class="n">0.58 / 0.46</td><td class="n">0.72 / 0.71</td><td class="n">2.3 %</td><td class="n">0.79 / 0.74</td><td class="n">0.92 / 0.85</td><td class="n">1.0 %</td><td class="n">2.2 cm</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-17-name" id="sheet-17">
+    <div class="sheet-head">
+      <h3 id="sheet-17-name">Sheet 17 <small>Examples 65–68 · GIF, 6 s · 0.8× speed · side lunges, squat and jump, mmWaveFlow output in every file · red X: rows 65 and 67</small></h3>
+      <div class="tools"><button type="button" class="ctl" id="pause-17" aria-pressed="false" hidden>Pause all rows</button>
+      <button type="button" class="zoom" id="zoom-17" aria-controls="scroll-17" aria-pressed="false">Enlarge</button></div>
+    </div>
+    <div class="sheet-scroll" id="scroll-17" tabindex="0"><div class="gifplay" data-all="pause-17" data-note="gifnote-17" data-rows="153,376;376,600;600,824;824,1056">
+      <img src="outputsheet/sheet-17.gif" width="1440" height="1056" alt="Sheet 17: GIF of examples 65–68 (S31_A15, S31_A16, S31_A12, S31_A26), 60 files, LiDAR reference, mmWaveFlow (reproduced) and RaTE from the front and the side (no skeleton lines). The mmWaveFlow (reproduced) front cells of rows 65 and 67 carry our red X at the top right" loading="lazy" decoding="async">
+      <button type="button" class="gp" data-name="row 65" aria-pressed="false" aria-label="Pause row 65" style="left: 26.89%; top: 15.58%" hidden>Pause</button><button type="button" class="gp" data-name="row 66" aria-pressed="false" aria-label="Pause row 66" style="left: 28.21%; top: 36.74%" hidden>Pause</button><button type="button" class="gp" data-name="row 67" aria-pressed="false" aria-label="Pause row 67" style="left: 23.00%; top: 57.91%" hidden>Pause</button><button type="button" class="gp" data-name="row 68" aria-pressed="false" aria-label="Pause row 68" style="left: 27.72%; top: 79.12%" hidden>Pause</button>
+    </div></div>
+    <p class="sheetNote" id="gifnote-17" hidden>The button next to a row's name pauses only that row (the six cells of one recording). The file number and time next to the name stop too, so you can tell the paused instant. When played again, the row returns to the frame the other rows are at (the same time within the window). To pause all rows at once, use 'Pause all rows'.</p>
+    <p class="sheetTitle">Sheet 17, numbers per row (pooled over the 60 files of the window, centered. Arms and legs: precision / recall at 5 cm, higher is better. Points more than 10 cm outside the body and centroid error: means, lower is better)</p>
+    <p class="sheetNote">✕ means that we put a red X on the mmWaveFlow (reproduced) front cell of that row (it does not refer to the arm numbers). Both models have an output in every file, so they are compared on the same 60 files. Precision and recall are ratios of the counts summed over the 60 files. These are selected windows, so the numbers of the four rows cannot rank the models. Only files with an output were selected, so instants with few radar points are not included.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Row</th><th scope="col">Recording · window</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced): arms</th><th scope="col">mmWaveFlow (reproduced): legs</th><th scope="col">mmWaveFlow (reproduced): points outside body</th><th scope="col">RaTE: arms</th><th scope="col">RaTE: legs</th><th scope="col">RaTE: points outside body</th><th scope="col">RaTE: top-view centroid error</th></tr></thead>
+      <tbody>
+        <tr><td class="n">65</td><td class="n">S31_A15 · files 27–86</td><td>Lunge (left side)</td><td class="n"><span class="x" title="Cell we marked by eye: mmWaveFlow (reproduced), front">✕</span> 0.41 / 0.37</td><td class="n">0.56 / 0.53</td><td class="n">7.3 %</td><td class="n">0.54 / 0.58</td><td class="n">0.65 / 0.67</td><td class="n">4.3 %</td><td class="n">6.6 cm</td></tr>
+        <tr><td class="n">66</td><td class="n">S31_A16 · files 4–63</td><td>Lunge (right side)</td><td class="n">0.36 / 0.39</td><td class="n">0.72 / 0.66</td><td class="n">3.8 %</td><td class="n">0.68 / 0.68</td><td class="n">0.80 / 0.80</td><td class="n">1.3 %</td><td class="n">3.6 cm</td></tr>
+        <tr><td class="n">67</td><td class="n">S31_A12 · files 228–287</td><td>Squat</td><td class="n"><span class="x" title="Cell we marked by eye: mmWaveFlow (reproduced), front">✕</span> 0.44 / 0.43</td><td class="n">0.44 / 0.41</td><td class="n">9.0 %</td><td class="n">0.57 / 0.59</td><td class="n">0.61 / 0.67</td><td class="n">6.7 %</td><td class="n">4.5 cm</td></tr>
+        <tr><td class="n">68</td><td class="n">S31_A26 · files 197–256</td><td>Jumping in place</td><td class="n">0.42 / 0.38</td><td class="n">0.78 / 0.75</td><td class="n">6.8 %</td><td class="n">0.50 / 0.51</td><td class="n">0.89 / 0.83</td><td class="n">4.7 %</td><td class="n">3.8 cm</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-16-name" id="sheet-16">
+    <div class="sheet-head">
+      <h3 id="sheet-16-name">Sheet 16 <small>Examples 61–64 · GIF, 6 s · 0.8× speed · recordings marked with a red X on sheets 1–10 · red X in this GIF: row 64</small></h3>
+      <div class="tools"><button type="button" class="ctl" id="pause-16" aria-pressed="false" hidden>Pause all rows</button>
+      <button type="button" class="zoom" id="zoom-16" aria-controls="scroll-16" aria-pressed="false">Enlarge</button></div>
+    </div>
+    <div class="sheet-scroll" id="scroll-16" tabindex="0"><div class="gifplay" data-all="pause-16" data-note="gifnote-16" data-rows="153,376;376,600;600,824;824,1056">
+      <img src="outputsheet/sheet-16.gif" width="1440" height="1056" alt="Sheet 16: GIF of examples 61–64 (S31_A17, S35_A07, S38_A01, S33_A09), 60 files, LiDAR reference, mmWaveFlow (reproduced) and RaTE from the front and the side (no skeleton lines). The mmWaveFlow (reproduced) front cell of row 64 carries our red X at the top right" loading="lazy" decoding="async">
+      <button type="button" class="gp" data-name="row 61" aria-pressed="false" aria-label="Pause row 61" style="left: 28.56%; top: 15.58%" hidden>Pause</button><button type="button" class="gp" data-name="row 62" aria-pressed="false" aria-label="Pause row 62" style="left: 29.39%; top: 36.74%" hidden>Pause</button><button type="button" class="gp" data-name="row 63" aria-pressed="false" aria-label="Pause row 63" style="left: 24.95%; top: 57.91%" hidden>Pause</button><button type="button" class="gp" data-name="row 64" aria-pressed="false" aria-label="Pause row 64" style="left: 27.94%; top: 79.12%" hidden>Pause</button>
+    </div></div>
+    <p class="sheetNote" id="gifnote-16" hidden>The button next to a row's name pauses only that row (the six cells of one recording). The file number and time next to the name stop too, so you can tell the paused instant. When played again, the row returns to the frame the other rows are at (the same time within the window). To pause all rows at once, use 'Pause all rows'.</p>
+    <p class="sheetTitle">Sheet 16, numbers per row (pooled over the files where the model has an output, centered. Arms and legs: precision / recall at 5 cm, higher is better. Points more than 10 cm outside the body and centroid error: means, lower is better)</p>
+    <p class="sheetNote">✕ means that we put a red X on the mmWaveFlow (reproduced) front cell of that row (it does not refer to the arm numbers). These are windows of four selected recordings, not a sample for ranking the models. For mmWaveFlow only the files with an output are pooled, so it is not compared with RaTE on the same files (only S33_A09 has all 60). mmWaveFlow gives no output when its own filter, applied to several merged files, keeps 50 or fewer points.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Row</th><th scope="col">Recording · window</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced): arms</th><th scope="col">mmWaveFlow (reproduced): legs</th><th scope="col">mmWaveFlow (reproduced): points outside body</th><th scope="col">mmWaveFlow (reproduced): files with output</th><th scope="col">RaTE: arms</th><th scope="col">RaTE: legs</th><th scope="col">RaTE: points outside body</th><th scope="col">RaTE: files with output</th><th scope="col">RaTE: top-view centroid error</th></tr></thead>
+      <tbody>
+        <tr><td class="n">61</td><td class="n">S31_A17 · files 135–194</td><td>Waving hand (left)</td><td class="n">0.56 / 0.63</td><td class="n">0.75 / 0.79</td><td class="n">3.8 %</td><td class="n">22</td><td class="n">0.65 / 0.66</td><td class="n">0.81 / 0.77</td><td class="n">1.2 %</td><td class="n">60</td><td class="n">4.9 cm</td></tr>
+        <tr><td class="n">62</td><td class="n">S35_A07 · files 4–63</td><td>Limb extension (left)</td><td class="n">0.61 / 0.42</td><td class="n">0.87 / 0.77</td><td class="n">1.8 %</td><td class="n">50</td><td class="n">0.76 / 0.65</td><td class="n">0.96 / 0.76</td><td class="n">1.8 %</td><td class="n">60</td><td class="n">2.5 cm</td></tr>
+        <tr><td class="n">63</td><td class="n">S38_A01 · files 146–205</td><td>Stretching</td><td class="n">0.45 / 0.34</td><td class="n">0.61 / 0.50</td><td class="n">3.1 %</td><td class="n">36</td><td class="n">0.58 / 0.49</td><td class="n">0.71 / 0.60</td><td class="n">1.5 %</td><td class="n">60</td><td class="n">2.5 cm</td></tr>
+        <tr><td class="n">64</td><td class="n">S33_A09 · files 127–186</td><td>Lunge (left front)</td><td class="n"><span class="x" title="Cell we marked by eye: mmWaveFlow (reproduced), front">✕</span> 0.36 / 0.20</td><td class="n">0.47 / 0.36</td><td class="n">10.2 %</td><td class="n">60</td><td class="n">0.56 / 0.51</td><td class="n">0.69 / 0.65</td><td class="n">6.5 %</td><td class="n">60</td><td class="n">5.1 cm</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-15-name" id="sheet-15">
+    <div class="sheet-head">
+      <h3 id="sheet-15-name">Sheet 15 <small>Examples 57–60 · GIF, 6 s · 0.8× speed</small></h3>
+      <div class="tools"><button type="button" class="ctl" id="pause-15" aria-pressed="false" hidden>Pause all rows</button>
+      <button type="button" class="zoom" id="zoom-15" aria-controls="scroll-15" aria-pressed="false">Enlarge</button></div>
+    </div>
+    <div class="sheet-scroll" id="scroll-15" tabindex="0"><div class="gifplay" data-all="pause-15" data-note="gifnote-15" data-rows="173,425;425,676;676,927;927,1188">
+      <img src="outputsheet/sheet-15.gif" width="1620" height="1188" alt="Sheet 15: GIF of examples 57–60 (bowing, picking up an object), 60 files, LiDAR reference, mmWaveFlow (reproduced) and RaTE from the front and the side (no skeleton lines)" loading="lazy" decoding="async">
+      <button type="button" class="gp" data-name="row 57" aria-pressed="false" aria-label="Pause row 57" style="left: 24.53%; top: 15.61%" hidden>Pause</button><button type="button" class="gp" data-name="row 58" aria-pressed="false" aria-label="Pause row 58" style="left: 24.47%; top: 36.83%" hidden>Pause</button><button type="button" class="gp" data-name="row 59" aria-pressed="false" aria-label="Pause row 59" style="left: 29.91%; top: 57.95%" hidden>Pause</button><button type="button" class="gp" data-name="row 60" aria-pressed="false" aria-label="Pause row 60" style="left: 29.35%; top: 79.08%" hidden>Pause</button>
+    </div></div>
+    <p class="sheetNote" id="gifnote-15" hidden>The button next to a row's name pauses only that row (the six cells of one recording). The file number and time next to the name stop too, so you can tell the paused instant. When played again, the row returns to the frame the other rows are at (the same time within the window). To pause all rows at once, use 'Pause all rows'.</p>
+    <p class="sheetTitle">Sheet 15, numbers per row (pooled over the 60 files of the window, centered. Arms and legs: precision / recall at 5 cm, higher is better. Points more than 10 cm outside the body and centroid error: means, lower is better)</p>
+    <p class="sheetNote">Precision and recall are ratios of the counts summed over the 60 files (not means of per-file ratios). These are selected windows, so the numbers of the four rows cannot rank the models.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Row</th><th scope="col">Recording · window</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced): arms</th><th scope="col">mmWaveFlow (reproduced): legs</th><th scope="col">mmWaveFlow (reproduced): points outside body</th><th scope="col">RaTE: arms</th><th scope="col">RaTE: legs</th><th scope="col">RaTE: points outside body</th><th scope="col">RaTE: top-view centroid error</th></tr></thead>
+      <tbody>
+        <tr><td class="n">57</td><td class="n">S33_A27 · files 238–297</td><td>Bowing</td><td class="n">0.67 / 0.53</td><td class="n">0.78 / 0.70</td><td class="n">7.9 %</td><td class="n">0.80 / 0.77</td><td class="n">0.94 / 0.84</td><td class="n">5.5 %</td><td class="n">3.3 cm</td></tr>
+        <tr><td class="n">58</td><td class="n">S32_A27 · files 141–200</td><td>Bowing</td><td class="n">0.60 / 0.50</td><td class="n">0.75 / 0.74</td><td class="n">1.6 %</td><td class="n">0.78 / 0.74</td><td class="n">0.92 / 0.84</td><td class="n">0.8 %</td><td class="n">3.0 cm</td></tr>
+        <tr><td class="n">59</td><td class="n">S36_A19 · files 43–102</td><td>Picking up an object</td><td class="n">0.51 / 0.43</td><td class="n">0.53 / 0.40</td><td class="n">10.9 %</td><td class="n">0.58 / 0.62</td><td class="n">0.53 / 0.58</td><td class="n">8.8 %</td><td class="n">6.0 cm</td></tr>
+        <tr><td class="n">60</td><td class="n">S32_A19 · files 25–84</td><td>Picking up an object</td><td class="n">0.59 / 0.48</td><td class="n">0.54 / 0.53</td><td class="n">5.8 %</td><td class="n">0.73 / 0.68</td><td class="n">0.80 / 0.79</td><td class="n">5.5 %</td><td class="n">2.1 cm</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-11-name" id="sheet-11">
+    <div class="sheet-head">
+      <h3 id="sheet-11-name">Sheet 11 <small>Examples 41–44 · S31</small></h3>
+      <button type="button" class="zoom" id="zoom-11" aria-controls="scroll-11" aria-pressed="false">Enlarge</button>
+    </div>
+    <div class="sheet-scroll" id="scroll-11" tabindex="0"><img src="outputsheet/sheet-11.webp" width="3000" height="1875" alt="Sheet 11: examples 41–44 (lunges to the left front, right front, left side and right side): depth image, radar input, and LiDAR reference, mmWaveFlow (reproduced) and RaTE from the front and the side (no skeleton lines)" loading="lazy" decoding="async"></div>
+    <p class="sheetTitle">Sheet 11, numbers per example (centered. Arms and legs: precision / recall at 5 cm, higher is better. Points more than 10 cm outside the body and centroid error: lower is better)</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Recording · frame</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced): arms</th><th scope="col">mmWaveFlow (reproduced): legs</th><th scope="col">mmWaveFlow (reproduced): points outside body</th><th scope="col">RaTE: arms</th><th scope="col">RaTE: legs</th><th scope="col">RaTE: points outside body</th><th scope="col">RaTE: top-view centroid error</th></tr></thead>
+      <tbody>
+        <tr><td class="n">41</td><td class="n">S31_A09 · frame 25</td><td>A09 Lunge (left front)</td><td class="n">0.62 / 0.25</td><td class="n">0.22 / 0.25</td><td class="n">7.8 %</td><td class="n">0.46 / 0.45</td><td class="n">0.90 / 0.81</td><td class="n">0.0 %</td><td class="n">3.7 cm</td></tr>
+        <tr><td class="n">42</td><td class="n">S31_A10 · frame 5</td><td>A10 Lunge (right front)</td><td class="n">0.63 / 0.52</td><td class="n">0.44 / 0.42</td><td class="n">7.6 %</td><td class="n">0.67 / 0.50</td><td class="n">0.79 / 0.89</td><td class="n">6.4 %</td><td class="n">1.7 cm</td></tr>
+        <tr><td class="n">43</td><td class="n">S31_A15 · frame 57</td><td>A15 Lunge (left side)</td><td class="n">0.51 / 0.23</td><td class="n">0.09 / 0.08</td><td class="n">22.3 %</td><td class="n">0.53 / 0.55</td><td class="n">0.39 / 0.51</td><td class="n">8.1 %</td><td class="n">2.8 cm</td></tr>
+        <tr><td class="n">44</td><td class="n">S31_A16 · frame 32</td><td>A16 Lunge (right side)</td><td class="n">0.33 / 0.28</td><td class="n">0.70 / 0.62</td><td class="n">8.4 %</td><td class="n">0.51 / 0.54</td><td class="n">0.80 / 0.76</td><td class="n">0.0 %</td><td class="n">5.6 cm</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-12-name" id="sheet-12">
+    <div class="sheet-head">
+      <h3 id="sheet-12-name">Sheet 12 <small>Examples 45–48 · S32</small></h3>
+      <button type="button" class="zoom" id="zoom-12" aria-controls="scroll-12" aria-pressed="false">Enlarge</button>
+    </div>
+    <div class="sheet-scroll" id="scroll-12" tabindex="0"><img src="outputsheet/sheet-12.webp" width="3000" height="1875" alt="Sheet 12: examples 45–48 (lunges to the left front, right front, left side and right side): depth image, radar input, and LiDAR reference, mmWaveFlow (reproduced) and RaTE from the front and the side (no skeleton lines)" loading="lazy" decoding="async"></div>
+    <p class="sheetTitle">Sheet 12, numbers per example (centered. Arms and legs: precision / recall at 5 cm, higher is better. Points more than 10 cm outside the body and centroid error: lower is better)</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Recording · frame</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced): arms</th><th scope="col">mmWaveFlow (reproduced): legs</th><th scope="col">mmWaveFlow (reproduced): points outside body</th><th scope="col">RaTE: arms</th><th scope="col">RaTE: legs</th><th scope="col">RaTE: points outside body</th><th scope="col">RaTE: top-view centroid error</th></tr></thead>
+      <tbody>
+        <tr><td class="n">45</td><td class="n">S32_A09 · frame 26</td><td>A09 Lunge (left front)</td><td class="n">0.47 / 0.18</td><td class="n">0.15 / 0.11</td><td class="n">16.6 %</td><td class="n">0.67 / 0.51</td><td class="n">0.63 / 0.71</td><td class="n">15.8 %</td><td class="n">1.5 cm</td></tr>
+        <tr><td class="n">46</td><td class="n">S32_A10 · frame 294</td><td>A10 Lunge (right front)</td><td class="n">0.41 / 0.12</td><td class="n">0.36 / 0.22</td><td class="n">2.7 %</td><td class="n">0.53 / 0.49</td><td class="n">0.57 / 0.53</td><td class="n">4.9 %</td><td class="n">1.6 cm</td></tr>
+        <tr><td class="n">47</td><td class="n">S32_A15 · frame 251</td><td>A15 Lunge (left side)</td><td class="n">0.55 / 0.46</td><td class="n">0.87 / 0.73</td><td class="n">12.9 %</td><td class="n">0.67 / 0.69</td><td class="n">0.86 / 0.73</td><td class="n">20.3 %</td><td class="n">2.6 cm</td></tr>
+        <tr><td class="n">48</td><td class="n">S32_A16 · frame 100</td><td>A16 Lunge (right side)</td><td class="n">0.35 / 0.36</td><td class="n">0.38 / 0.34</td><td class="n">4.9 %</td><td class="n">0.68 / 0.56</td><td class="n">0.39 / 0.35</td><td class="n">0.5 %</td><td class="n">7.2 cm</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-13-name" id="sheet-13">
+    <div class="sheet-head">
+      <h3 id="sheet-13-name">Sheet 13 <small>Examples 49–52 · S31</small></h3>
+      <button type="button" class="zoom" id="zoom-13" aria-controls="scroll-13" aria-pressed="false">Enlarge</button>
+    </div>
+    <div class="sheet-scroll" id="scroll-13" tabindex="0"><img src="outputsheet/sheet-13.webp" width="3000" height="1875" alt="Sheet 13: examples 49–52 (squat, picking up an object, bowing, jumping in place): depth image, radar input, and LiDAR reference, mmWaveFlow (reproduced) and RaTE from the front and the side (no skeleton lines)" loading="lazy" decoding="async"></div>
+    <p class="sheetTitle">Sheet 13, numbers per example (centered. Arms and legs: precision / recall at 5 cm, higher is better. Points more than 10 cm outside the body and centroid error: lower is better)</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Recording · frame</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced): arms</th><th scope="col">mmWaveFlow (reproduced): legs</th><th scope="col">mmWaveFlow (reproduced): points outside body</th><th scope="col">RaTE: arms</th><th scope="col">RaTE: legs</th><th scope="col">RaTE: points outside body</th><th scope="col">RaTE: top-view centroid error</th></tr></thead>
+      <tbody>
+        <tr><td class="n">49</td><td class="n">S31_A12 · frame 251</td><td>A12 Squat</td><td class="n">0.22 / 0.24</td><td class="n">0.15 / 0.20</td><td class="n">30.5 %</td><td class="n">0.56 / 0.59</td><td class="n">0.41 / 0.67</td><td class="n">17.4 %</td><td class="n">8.6 cm</td></tr>
+        <tr><td class="n">50</td><td class="n">S31_A19 · frame 246</td><td>A19 Picking up an object</td><td class="n">0.26 / 0.27</td><td class="n">0.38 / 0.43</td><td class="n">27.0 %</td><td class="n">0.39 / 0.69</td><td class="n">0.28 / 0.45</td><td class="n">6.2 %</td><td class="n">5.6 cm</td></tr>
+        <tr><td class="n">51</td><td class="n">S31_A27 · frame 223</td><td>A27 Bowing</td><td class="n">0.37 / 0.91</td><td class="n">0.09 / 0.17</td><td class="n">12.3 %</td><td class="n">0.24 / 0.62</td><td class="n">0.36 / 0.56</td><td class="n">32.7 %</td><td class="n">4.1 cm</td></tr>
+        <tr><td class="n">52</td><td class="n">S31_A26 · frame 227</td><td>A26 Jumping in place</td><td class="n">0.53 / 0.54</td><td class="n">0.76 / 0.81</td><td class="n">2.1 %</td><td class="n">0.37 / 0.41</td><td class="n">0.90 / 0.92</td><td class="n">2.0 %</td><td class="n">5.6 cm</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-14-name" id="sheet-14">
+    <div class="sheet-head">
+      <h3 id="sheet-14-name">Sheet 14 <small>Examples 53–56 · S32</small></h3>
+      <button type="button" class="zoom" id="zoom-14" aria-controls="scroll-14" aria-pressed="false">Enlarge</button>
+    </div>
+    <div class="sheet-scroll" id="scroll-14" tabindex="0"><img src="outputsheet/sheet-14.webp" width="3000" height="1875" alt="Sheet 14: examples 53–56 (squat, picking up an object, bowing, jumping in place): depth image, radar input, and LiDAR reference, mmWaveFlow (reproduced) and RaTE from the front and the side (no skeleton lines)" loading="lazy" decoding="async"></div>
+    <p class="sheetTitle">Sheet 14, numbers per example (centered. Arms and legs: precision / recall at 5 cm, higher is better. Points more than 10 cm outside the body and centroid error: lower is better)</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Recording · frame</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced): arms</th><th scope="col">mmWaveFlow (reproduced): legs</th><th scope="col">mmWaveFlow (reproduced): points outside body</th><th scope="col">RaTE: arms</th><th scope="col">RaTE: legs</th><th scope="col">RaTE: points outside body</th><th scope="col">RaTE: top-view centroid error</th></tr></thead>
+      <tbody>
+        <tr><td class="n">53</td><td class="n">S32_A12 · frame 129</td><td>A12 Squat</td><td class="n">0.50 / 0.54</td><td class="n">0.20 / 0.14</td><td class="n">17.4 %</td><td class="n">0.82 / 0.83</td><td class="n">0.59 / 0.66</td><td class="n">2.0 %</td><td class="n">1.0 cm</td></tr>
+        <tr><td class="n">54</td><td class="n">S32_A19 · frame 53</td><td>A19 Picking up an object</td><td class="n">0.24 / 0.20</td><td class="n">0.22 / 0.33</td><td class="n">14.1 %</td><td class="n">0.81 / 0.61</td><td class="n">0.69 / 0.76</td><td class="n">5.9 %</td><td class="n">4.5 cm</td></tr>
+        <tr><td class="n">55</td><td class="n">S32_A27 · frame 171</td><td>A27 Bowing</td><td class="n">0.48 / 0.24</td><td class="n">0.54 / 0.69</td><td class="n">0.2 %</td><td class="n">0.58 / 0.69</td><td class="n">0.93 / 0.87</td><td class="n">0.0 %</td><td class="n">1.5 cm</td></tr>
+        <tr><td class="n">56</td><td class="n">S32_A26 · frame 15</td><td>A26 Jumping in place</td><td class="n">0.33 / 0.27</td><td class="n">0.65 / 0.63</td><td class="n">11.1 %</td><td class="n">0.74 / 0.65</td><td class="n">0.85 / 0.77</td><td class="n">5.2 %</td><td class="n">1.0 cm</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-1-name" id="sheet-1">
+    <div class="sheet-head">
+      <h3 id="sheet-1-name">Sheet 1 <small>Examples 1–4</small></h3>
+      <button type="button" class="zoom" id="zoom-1" aria-controls="scroll-1" aria-pressed="false">Enlarge</button>
+    </div>
+    <div class="sheet-scroll" id="scroll-1" tabindex="0"><img src="outputsheet/sheet-1.webp" width="3000" height="2375" alt="Sheet 1: examples 1–4: depth image, radar input, LiDAR reference and the outputs of three models (mmWaveFlow (reproduced), RaTE, RaTE+Track) (no skeleton lines)" loading="lazy" decoding="async"></div>
+    <p class="sheetTitle">Sheet 1, arm precision / recall per example (5 cm, centered, higher is better)</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Recording · frame</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced)</th><th scope="col">RaTE</th><th scope="col">RaTE+Track</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td class="n">S31_A01 · frame 175</td><td>A01 Stretching</td><td class="n low"><span class="x" title="Cell we marked by eye">✕</span> 0.48 / 0.54</td><td class="n">0.75 / 0.88</td><td class="n">0.67 / 0.82</td></tr>
+        <tr><td class="n">2</td><td class="n">S32_A08 · frame 70</td><td>A08 Limb extension (right)</td><td class="n">0.96 / 0.74</td><td class="n">0.95 / 0.90</td><td class="n">0.96 / 0.90</td></tr>
+        <tr><td class="n">3</td><td class="n">S33_A15 · frame 179</td><td>A15 Lunge (left side)</td><td class="n low">0.75 / 0.44</td><td class="n">1.00 / 0.75</td><td class="n">0.96 / 0.82</td></tr>
+        <tr><td class="n">4</td><td class="n">S34_A22 · frame 95</td><td>A22 Kicking (to the left)</td><td class="n low">0.25 / 0.29</td><td class="n">0.53 / 0.68</td><td class="n">0.45 / 0.57</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-2-name" id="sheet-2">
+    <div class="sheet-head">
+      <h3 id="sheet-2-name">Sheet 2 <small>Examples 5–8</small></h3>
+      <button type="button" class="zoom" id="zoom-2" aria-controls="scroll-2" aria-pressed="false">Enlarge</button>
+    </div>
+    <div class="sheet-scroll" id="scroll-2" tabindex="0"><img src="outputsheet/sheet-2.webp" width="3000" height="2375" alt="Sheet 2: examples 5–8: depth image, radar input, LiDAR reference and the outputs of three models (mmWaveFlow (reproduced), RaTE, RaTE+Track) (no skeleton lines)" loading="lazy" decoding="async"></div>
+    <p class="sheetTitle">Sheet 2, arm precision / recall per example (5 cm, centered, higher is better)</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Recording · frame</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced)</th><th scope="col">RaTE</th><th scope="col">RaTE+Track</th></tr></thead>
+      <tbody>
+        <tr><td class="n">5</td><td class="n">S35_A02 · frame 198</td><td>A02 Chest expansion (horizontal)</td><td class="n low">0.45 / 0.16</td><td class="n">0.36 / 0.47</td><td class="n">0.48 / 0.44</td></tr>
+        <tr><td class="n">6</td><td class="n">S36_A09 · frame 156</td><td>A09 Lunge (left front)</td><td class="n low">0.23 / 0.25</td><td class="n">0.60 / 0.52</td><td class="n">0.59 / 0.57</td></tr>
+        <tr><td class="n">7</td><td class="n">S37_A16 · frame 278</td><td>A16 Lunge (right side)</td><td class="n low">0.55 / 0.36</td><td class="n">0.64 / 0.60</td><td class="n">0.68 / 0.75</td></tr>
+        <tr><td class="n">8</td><td class="n">S38_A23 · frame 190</td><td>A23 Kicking (to the right)</td><td class="n">0.84 / 0.54</td><td class="n">0.87 / 0.73</td><td class="n">0.83 / 0.60</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-3-name" id="sheet-3">
+    <div class="sheet-head">
+      <h3 id="sheet-3-name">Sheet 3 <small>Examples 9–12</small></h3>
+      <button type="button" class="zoom" id="zoom-3" aria-controls="scroll-3" aria-pressed="false">Enlarge</button>
+    </div>
+    <div class="sheet-scroll" id="scroll-3" tabindex="0"><img src="outputsheet/sheet-3.webp" width="3000" height="2375" alt="Sheet 3: examples 9–12: depth image, radar input, LiDAR reference and the outputs of three models (mmWaveFlow (reproduced), RaTE, RaTE+Track) (no skeleton lines)" loading="lazy" decoding="async"></div>
+    <p class="sheetTitle">Sheet 3, arm precision / recall per example (5 cm, centered, higher is better)</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Recording · frame</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced)</th><th scope="col">RaTE</th><th scope="col">RaTE+Track</th></tr></thead>
+      <tbody>
+        <tr><td class="n">9</td><td class="n">S39_A03 · frame 198</td><td>A03 Chest expansion (vertical)</td><td class="n">0.53 / 0.32</td><td class="n">0.56 / 0.38</td><td class="n">0.74 / 0.66</td></tr>
+        <tr><td class="n">10</td><td class="n">S40_A10 · frame 133</td><td>A10 Lunge (right front)</td><td class="n">0.60 / 0.43</td><td class="n">0.38 / 0.37</td><td class="n">0.44 / 0.30</td></tr>
+        <tr><td class="n">11</td><td class="n">S31_A17 · frame 165</td><td>A17 Waving hand (left)</td><td class="n"><span class="x" title="Cell we marked by eye">✕</span> 0.51 / 0.53</td><td class="n">0.65 / 0.60</td><td class="n">0.82 / 0.72</td></tr>
+        <tr><td class="n">12</td><td class="n">S32_A24 · frame 193</td><td>A24 Body extension (left)</td><td class="n low">0.58 / 0.62</td><td class="n">0.98 / 0.85</td><td class="n">0.97 / 0.83</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-4-name" id="sheet-4">
+    <div class="sheet-head">
+      <h3 id="sheet-4-name">Sheet 4 <small>Examples 13–16</small></h3>
+      <button type="button" class="zoom" id="zoom-4" aria-controls="scroll-4" aria-pressed="false">Enlarge</button>
+    </div>
+    <div class="sheet-scroll" id="scroll-4" tabindex="0"><img src="outputsheet/sheet-4.webp" width="3000" height="2375" alt="Sheet 4: examples 13–16: depth image, radar input, LiDAR reference and the outputs of three models (mmWaveFlow (reproduced), RaTE, RaTE+Track) (no skeleton lines)" loading="lazy" decoding="async"></div>
+    <p class="sheetTitle">Sheet 4, arm precision / recall per example (5 cm, centered, higher is better)</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Recording · frame</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced)</th><th scope="col">RaTE</th><th scope="col">RaTE+Track</th></tr></thead>
+      <tbody>
+        <tr><td class="n">13</td><td class="n">S33_A04 · frame 23</td><td>A04 Torso twist (left)</td><td class="n low">0.35 / 0.33</td><td class="n">0.73 / 0.65</td><td class="n">0.70 / 0.69</td></tr>
+        <tr><td class="n">14</td><td class="n">S34_A11 · frame 159</td><td>A11 Limb extension (both)</td><td class="n">0.69 / 0.52</td><td class="n">0.70 / 0.49</td><td class="n">0.58 / 0.44</td></tr>
+        <tr><td class="n">15</td><td class="n">S35_A18 · frame 239</td><td>A18 Waving hand (right)</td><td class="n low">0.31 / 0.22</td><td class="n">0.62 / 0.54</td><td class="n">0.55 / 0.56</td></tr>
+        <tr><td class="n">16</td><td class="n">S36_A25 · frame 12</td><td>A25 Body extension (right)</td><td class="n">0.86 / 0.67</td><td class="n">1.00 / 0.74</td><td class="n">0.95 / 0.66</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-5-name" id="sheet-5">
+    <div class="sheet-head">
+      <h3 id="sheet-5-name">Sheet 5 <small>Examples 17–20</small></h3>
+      <button type="button" class="zoom" id="zoom-5" aria-controls="scroll-5" aria-pressed="false">Enlarge</button>
+    </div>
+    <div class="sheet-scroll" id="scroll-5" tabindex="0"><img src="outputsheet/sheet-5.webp" width="3000" height="2375" alt="Sheet 5: examples 17–20: depth image, radar input, LiDAR reference and the outputs of three models (mmWaveFlow (reproduced), RaTE, RaTE+Track) (no skeleton lines)" loading="lazy" decoding="async"></div>
+    <p class="sheetTitle">Sheet 5, arm precision / recall per example (5 cm, centered, higher is better)</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Recording · frame</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced)</th><th scope="col">RaTE</th><th scope="col">RaTE+Track</th></tr></thead>
+      <tbody>
+        <tr><td class="n">17</td><td class="n">S37_A05 · frame 270</td><td>A05 Torso twist (right)</td><td class="n low">0.43 / 0.39</td><td class="n">0.80 / 0.79</td><td class="n">0.85 / 0.80</td></tr>
+        <tr><td class="n">18</td><td class="n">S38_A12 · frame 18</td><td>A12 Squat</td><td class="n"><span class="x" title="Cell we marked by eye">✕</span> 0.71 / 0.35</td><td class="n">0.67 / 0.45</td><td class="n">0.77 / 0.62</td></tr>
+        <tr><td class="n">19</td><td class="n">S39_A19 · frame 200</td><td>A19 Picking up an object</td><td class="n low">0.22 / 0.22</td><td class="n">0.75 / 0.78</td><td class="n">0.71 / 0.73</td></tr>
+        <tr><td class="n">20</td><td class="n">S40_A26 · frame 115</td><td>A26 Jumping in place</td><td class="n low"><span class="x" title="Cell we marked by eye">✕</span> 0.26 / 0.15</td><td class="n">0.66 / 0.76</td><td class="n">0.26 / 0.36</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-6-name" id="sheet-6">
+    <div class="sheet-head">
+      <h3 id="sheet-6-name">Sheet 6 <small>Examples 21–24</small></h3>
+      <button type="button" class="zoom" id="zoom-6" aria-controls="scroll-6" aria-pressed="false">Enlarge</button>
+    </div>
+    <div class="sheet-scroll" id="scroll-6" tabindex="0"><img src="outputsheet/sheet-6.webp" width="3000" height="2375" alt="Sheet 6: examples 21–24: depth image, radar input, LiDAR reference and the outputs of three models (mmWaveFlow (reproduced), RaTE, RaTE+Track) (no skeleton lines)" loading="lazy" decoding="async"></div>
+    <p class="sheetTitle">Sheet 6, arm precision / recall per example (5 cm, centered, higher is better)</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Recording · frame</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced)</th><th scope="col">RaTE</th><th scope="col">RaTE+Track</th></tr></thead>
+      <tbody>
+        <tr><td class="n">21</td><td class="n">S31_A06 · frame 286</td><td>A06 Marching in place</td><td class="n">0.72 / 0.68</td><td class="n">0.74 / 0.79</td><td class="n">0.85 / 0.79</td></tr>
+        <tr><td class="n">22</td><td class="n">S32_A13 · frame 41</td><td>A13 Raising left hand</td><td class="n low">0.09 / 0.05</td><td class="n">0.92 / 0.73</td><td class="n">0.96 / 0.75</td></tr>
+        <tr><td class="n">23</td><td class="n">S33_A20 · frame 97</td><td>A20 Throwing (to the left)</td><td class="n">0.79 / 0.73</td><td class="n">0.95 / 0.81</td><td class="n">0.94 / 0.85</td></tr>
+        <tr><td class="n">24</td><td class="n">S34_A27 · frame 214</td><td>A27 Bowing</td><td class="n">0.39 / 0.34</td><td class="n">0.23 / 0.36</td><td class="n">0.31 / 0.43</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-7-name" id="sheet-7">
+    <div class="sheet-head">
+      <h3 id="sheet-7-name">Sheet 7 <small>Examples 25–28</small></h3>
+      <button type="button" class="zoom" id="zoom-7" aria-controls="scroll-7" aria-pressed="false">Enlarge</button>
+    </div>
+    <div class="sheet-scroll" id="scroll-7" tabindex="0"><img src="outputsheet/sheet-7.webp" width="3000" height="2375" alt="Sheet 7: examples 25–28: depth image, radar input, LiDAR reference and the outputs of three models (mmWaveFlow (reproduced), RaTE, RaTE+Track) (no skeleton lines)" loading="lazy" decoding="async"></div>
+    <p class="sheetTitle">Sheet 7, arm precision / recall per example (5 cm, centered, higher is better)</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Recording · frame</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced)</th><th scope="col">RaTE</th><th scope="col">RaTE+Track</th></tr></thead>
+      <tbody>
+        <tr><td class="n">25</td><td class="n">S35_A07 · frame 25</td><td>A07 Limb extension (left)</td><td class="n low"><span class="x" title="Cell we marked by eye">✕</span> 0.50 / 0.36</td><td class="n">0.64 / 0.66</td><td class="n">0.75 / 0.67</td></tr>
+        <tr><td class="n">26</td><td class="n">S36_A14 · frame 122</td><td>A14 Raising right hand</td><td class="n low">0.50 / 0.32</td><td class="n">0.99 / 0.70</td><td class="n">0.77 / 0.66</td></tr>
+        <tr><td class="n">27</td><td class="n">S37_A21 · frame 42</td><td>A21 Throwing (to the right)</td><td class="n">0.75 / 0.62</td><td class="n">0.88 / 0.75</td><td class="n">0.94 / 0.68</td></tr>
+        <tr><td class="n">28</td><td class="n">S38_A01 · frame 176</td><td>A01 Stretching</td><td class="n"><span class="x" title="Cell we marked by eye">✕</span> 0.53 / 0.51</td><td class="n">0.73 / 0.56</td><td class="n">0.76 / 0.56</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-8-name" id="sheet-8">
+    <div class="sheet-head">
+      <h3 id="sheet-8-name">Sheet 8 <small>Examples 29–32</small></h3>
+      <button type="button" class="zoom" id="zoom-8" aria-controls="scroll-8" aria-pressed="false">Enlarge</button>
+    </div>
+    <div class="sheet-scroll" id="scroll-8" tabindex="0"><img src="outputsheet/sheet-8.webp" width="3000" height="2375" alt="Sheet 8: examples 29–32: depth image, radar input, LiDAR reference and the outputs of three models (mmWaveFlow (reproduced), RaTE, RaTE+Track) (no skeleton lines)" loading="lazy" decoding="async"></div>
+    <p class="sheetTitle">Sheet 8, arm precision / recall per example (5 cm, centered, higher is better)</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Recording · frame</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced)</th><th scope="col">RaTE</th><th scope="col">RaTE+Track</th></tr></thead>
+      <tbody>
+        <tr><td class="n">29</td><td class="n">S39_A08 · frame 106</td><td>A08 Limb extension (right)</td><td class="n">0.75 / 0.66</td><td class="n">0.96 / 0.85</td><td class="n">0.93 / 0.85</td></tr>
+        <tr><td class="n">30</td><td class="n">S40_A15 · frame 253</td><td>A15 Lunge (left side)</td><td class="n"><span class="x" title="Cell we marked by eye">✕</span> 0.73 / 0.76</td><td class="n">0.89 / 0.78</td><td class="n">0.91 / 0.72</td></tr>
+        <tr><td class="n">31</td><td class="n">S31_A22 · frame 290</td><td>A22 Kicking (to the left)</td><td class="n">0.84 / 0.81</td><td class="n">0.85 / 0.95</td><td class="n">0.81 / 0.95</td></tr>
+        <tr><td class="n">32</td><td class="n">S32_A02 · frame 106</td><td>A02 Chest expansion (horizontal)</td><td class="n low">0.80 / 0.60</td><td class="n">0.81 / 0.87</td><td class="n">0.83 / 0.85</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-9-name" id="sheet-9">
+    <div class="sheet-head">
+      <h3 id="sheet-9-name">Sheet 9 <small>Examples 33–36</small></h3>
+      <button type="button" class="zoom" id="zoom-9" aria-controls="scroll-9" aria-pressed="false">Enlarge</button>
+    </div>
+    <div class="sheet-scroll" id="scroll-9" tabindex="0"><img src="outputsheet/sheet-9.webp" width="3000" height="2375" alt="Sheet 9: examples 33–36: depth image, radar input, LiDAR reference and the outputs of three models (mmWaveFlow (reproduced), RaTE, RaTE+Track) (no skeleton lines)" loading="lazy" decoding="async"></div>
+    <p class="sheetTitle">Sheet 9, arm precision / recall per example (5 cm, centered, higher is better)</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Recording · frame</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced)</th><th scope="col">RaTE</th><th scope="col">RaTE+Track</th></tr></thead>
+      <tbody>
+        <tr><td class="n">33</td><td class="n">S33_A09 · frame 157</td><td>A09 Lunge (left front)</td><td class="n low"><span class="x" title="Cell we marked by eye">✕</span> 0.17 / 0.11</td><td class="n">0.55 / 0.42</td><td class="n">0.60 / 0.51</td></tr>
+        <tr><td class="n">34</td><td class="n">S34_A16 · frame 182</td><td>A16 Lunge (right side)</td><td class="n low">0.65 / 0.43</td><td class="n">0.78 / 0.70</td><td class="n">0.81 / 0.68</td></tr>
+        <tr><td class="n">35</td><td class="n">S35_A23 · frame 290</td><td>A23 Kicking (to the right)</td><td class="n">0.45 / 0.12</td><td class="n">0.27 / 0.18</td><td class="n">0.47 / 0.37</td></tr>
+        <tr><td class="n">36</td><td class="n">S36_A03 · frame 245</td><td>A03 Chest expansion (vertical)</td><td class="n"><span class="x" title="Cell we marked by eye">✕</span> 0.76 / 0.42</td><td class="n">0.47 / 0.52</td><td class="n">0.72 / 0.56</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="sheet" role="group" aria-labelledby="sheet-10-name" id="sheet-10">
+    <div class="sheet-head">
+      <h3 id="sheet-10-name">Sheet 10 <small>Examples 37–40</small></h3>
+      <button type="button" class="zoom" id="zoom-10" aria-controls="scroll-10" aria-pressed="false">Enlarge</button>
+    </div>
+    <div class="sheet-scroll" id="scroll-10" tabindex="0"><img src="outputsheet/sheet-10.webp" width="3000" height="2375" alt="Sheet 10: examples 37–40: depth image, radar input, LiDAR reference and the outputs of three models (mmWaveFlow (reproduced), RaTE, RaTE+Track) (no skeleton lines)" loading="lazy" decoding="async"></div>
+    <p class="sheetTitle">Sheet 10, arm precision / recall per example (5 cm, centered, higher is better)</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Example</th><th scope="col">Recording · frame</th><th scope="col">Action</th><th scope="col">mmWaveFlow (reproduced)</th><th scope="col">RaTE</th><th scope="col">RaTE+Track</th></tr></thead>
+      <tbody>
+        <tr><td class="n">37</td><td class="n">S37_A10 · frame 10</td><td>A10 Lunge (right front)</td><td class="n">0.57 / 0.42</td><td class="n">0.73 / 0.61</td><td class="n">0.79 / 0.63</td></tr>
+        <tr><td class="n">38</td><td class="n">S38_A17 · frame 20</td><td>A17 Waving hand (left)</td><td class="n">0.36 / 0.40</td><td class="n">0.66 / 0.51</td><td class="n">0.48 / 0.47</td></tr>
+        <tr><td class="n">39</td><td class="n">S39_A24 · frame 258</td><td>A24 Body extension (left)</td><td class="n">0.50 / 0.67</td><td class="n">0.91 / 0.78</td><td class="n">0.74 / 0.89</td></tr>
+        <tr><td class="n">40</td><td class="n">S40_A04 · frame 62</td><td>A04 Torso twist (left)</td><td class="n low">0.21 / 0.14</td><td class="n">0.57 / 0.50</td><td class="n">0.84 / 0.68</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    
+  

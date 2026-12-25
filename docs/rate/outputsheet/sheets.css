@@ -1,0 +1,39 @@
+/* Output sheets: everything here is scoped to the section, so the rest of the page keeps its look. */
+#outputsheet>details{margin-top:1.4rem}
+#outputsheet>details>summary{padding:1rem 0}
+#sheetBody{min-width:0}
+#sheetBody .sheetTitle{font-weight:700;color:var(--ink);font-size:.95rem;margin:1.6rem 0 0;max-width:none}
+#sheetBody .sheetNote{color:var(--muted);font-size:.9rem;margin:.5rem 0;max-width:none}
+#sheetBody .legend{margin:1.6rem 0 .4rem}
+#sheetBody .table-wrap{overflow-x:auto;margin:.6rem 0 0}
+#sheetBody table{min-width:760px;margin:0;text-align:left;font-size:.86rem}
+#sheetBody td,#sheetBody th{text-align:left;vertical-align:top;padding:9px 10px;min-width:0}
+#sheetBody th{vertical-align:bottom}
+#sheetBody td.k{font-weight:700;color:var(--ink)}
+#sheetBody td.n,#sheetBody .sheet td{white-space:nowrap}
+#sheetBody td.low,#sheetBody .lowKey{color:#a8430f;font-weight:700}
+#sheetBody .x{color:#c92a2a;font-weight:700}
+#sheetBody .sheetnav{position:sticky;top:62px;z-index:4;display:flex;flex-wrap:nowrap;align-items:center;gap:5px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);padding:8px 3px;scrollbar-width:thin}
+#sheetBody .sheetnav span{font:700 .7rem/1.4 var(--mono);color:var(--muted);white-space:nowrap;margin:0 4px 0 12px}
+#sheetBody .sheetnav span:first-child{margin-left:0}
+#sheetBody .sheetnav a{flex:none;min-width:34px;padding:6px 7px;border:1px solid #bdccd7;border-radius:7px;text-align:center;text-decoration:none;font-size:.84rem;font-weight:700;line-height:1.2;color:var(--ink)}
+#sheetBody .sheetnav a:hover{background:#edf5fb;color:var(--blue)}
+#sheetBody .sheet{scroll-margin-top:1.6rem;padding-top:2rem}
+#sheetBody .sheet-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
+#sheetBody .sheet-head h3{margin:0;font-size:1.3rem;flex:1 1 20rem}
+#sheetBody .sheet-head small{display:block;font-size:.85rem;font-weight:400;letter-spacing:0;line-height:1.45;color:var(--muted);margin-top:5px}
+#sheetBody .tools{display:flex;gap:8px}
+#sheetBody button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+#sheetBody .sheet-scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px;margin-top:.8rem}
+#sheetBody .sheet-scroll img,#sheetBody .sheet-scroll canvas{display:block;width:max(100%,1100px);max-width:none;height:auto}
+#sheetBody .gifplay{position:relative;width:max(100%,1100px)}
+#sheetBody .gifplay img,#sheetBody .gifplay canvas{width:100%}
+#sheetBody .zoomed>img,#sheetBody .zoomed .gifplay{width:max(100%,2400px)}
+#sheetBody [hidden]{display:none}
+#sheetBody .gp{position:absolute;transform:translateY(-50%);min-height:0;padding:3px 9px;gap:.4em;font-size:.72rem;border-radius:5px;background:#f3f4f6;white-space:nowrap}
+#sheetBody .gp:before{content:"";width:.74em;height:.78em;border:solid currentColor;border-width:0 .24em}
+#sheetBody .gp[aria-pressed=true]:before{width:0;height:0;border:solid transparent;border-width:.36em 0 .36em .6em;border-left-color:currentColor}
+@media(max-width:800px){#sheetBody .sheetnav{top:54px}}
+@media(max-width:650px){#sheetBody .sheet-head h3{font-size:1.15rem;flex-basis:100%}#sheetBody table{font-size:.8rem}}
+/* six links beside the two names: tighter spacing on narrow desktops */
+@media(min-width:801px) and (max-width:980px){#links{gap:.85rem;font-size:.8rem}#links a{white-space:nowrap}}

@@ -4,14 +4,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RaTE · Radar Time-Aware Enhancement of Sparse mmWave Detections into Dense Human Point Clouds</title>
 <meta name="description" content="Explore RaTE, a causal set transformer for human point clouds. Compare synchronized radar, LiDAR and model outputs on MM-Fi.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css?v=0e8a15fc">
-<script defer src="site.js"></script><script defer src="explorer.js"></script><script defer src="lock.js"></script></head>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css?v=0e8a15fc"><link rel="stylesheet" href="outputsheet/sheets.css?v=09e2a5fe">
+<script defer src="site.js"></script><script defer src="explorer.js"></script><script defer src="lock.js"></script><script defer src="outputsheet/sheets.js?v=09e2a5fe"></script></head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar">
 <div class="who"><a class="brand" href="../"><img src="mark.svg" width="32" height="32" alt="">Mingeon Shin</a><span>and Sungho Lee</span></div>
 <button id="menu" aria-controls="links" aria-expanded="false">Menu ☰</button>
-<nav id="links" aria-label="Page sections"><a href="#outputs">Outputs</a><a href="#method">Method</a><a href="#results">Results</a><a href="#limits">Limitations</a><a href="#citation">BibTeX</a></nav>
+<nav id="links" aria-label="Page sections"><a href="#outputs">Outputs</a><a href="#outputsheet">Output sheets</a><a href="#method">Method</a><a href="#results">Results</a><a href="#limits">Limitations</a><a href="#citation">BibTeX</a></nav>
 </div></header>
 <main id="main">
 <section class="intro" aria-labelledby="title">
@@ -40,6 +40,11 @@
 <p><b>57–60.</b> We chose bowing and picking up an object, seeking scored windows centered on the lowest head position. We selected some recordings by eye, including example 59. <b>61–64.</b> We revisited four handpicked moments from the stills and kept frames without mmWaveFlow output. Its filter requires more than 50 retained detections.</p>
 <p><b>65–68.</b> For each action we took the earliest participant with a continuous window of mmWaveFlow outputs around the selected pose. <b>69–70.</b> We revisited the two S32 recordings from examples 57–60 and found nonoverlapping windows around a low head position.</p></details>
 <div id="orbit" hidden></div>
+</section>
+<section id="outputsheet">
+<p class="label">Output sheets</p><h2>Compare all 70 examples side by side</h2>
+<p>The original comparison sheets draw every example above in one place. Sheets 1–14 hold the 56 stills and sheets 15–18 hold the 14 clips. Each sheet comes with its scores.</p>
+<details id="sheetBox"><summary>Open the 18 output sheets</summary><div id="sheetBody"></div></details>
 </section>
 <section id="method">
 <p class="label">Method</p>
